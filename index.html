@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☕ کافه آتریس | سبد خرید حرفه‌ای</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f2ed;
+      font-family: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+      padding: 1.5rem;
+      color: #2c241f;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* ===== هدر با شینگولی‌های قهوه ===== */
+    .hero {
+      background: linear-gradient(145deg, #1a0e0a, #3d241b);
+      border-radius: 2.5rem;
+      padding: 2.5rem 3rem;
+      margin-bottom: 2.5rem;
+      color: #f5ede7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      box-shadow: 0 20px 40px -12px rgba(20, 10, 5, 0.5);
+      border: 1px solid rgba(255, 200, 170, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coffee-bean-float {
+      position: absolute;
+      font-size: 2.8rem;
+      opacity: 0.08;
+      animation: floatBean 12s ease-in-out infinite;
+    }
+
+    .coffee-bean-float:nth-child(1) { top: 5%; right: 8%; animation-delay: 0s; font-size: 3.2rem; }
+    .coffee-bean-float:nth-child(2) { bottom: 10%; left: 5%; animation-delay: 2s; font-size: 2.4rem; }
+    .coffee-bean-float:nth-child(3) { top: 15%; left: 20%; animation-delay: 4s; font-size: 2rem; }
+    .coffee-bean-float:nth-child(4) { bottom: 20%; right: 15%; animation-delay: 6s; font-size: 3rem; }
+    .coffee-bean-float:nth-child(5) { top: 45%; left: 45%; animation-delay: 3s; font-size: 2.2rem; }
+    .coffee-bean-float:nth-child(6) { top: 5%; left: 35%; animation-delay: 5s; font-size: 1.8rem; }
+    .coffee-bean-float:nth-child(7) { bottom: 5%; right: 35%; animation-delay: 1.5s; font-size: 2.6rem; }
+
+    @keyframes floatBean {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(15px, -20px) rotate(8deg) scale(1.05); }
+      50% { transform: translate(-10px, -30px) rotate(-5deg) scale(0.95); }
+      75% { transform: translate(20px, -15px) rotate(6deg) scale(1.02); }
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      z-index: 1;
+    }
+
+    .hero-icon {
+      font-size: 3.8rem;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f5d7c4, #fce8db);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      background: rgba(255, 215, 190, 0.08);
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      color: #dcc2b3;
+      border: 1px solid rgba(255, 215, 190, 0.08);
+      backdrop-filter: blur(4px);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .spin-bean {
+      display: inline-block;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== اطلاعات قهوه ===== */
+    .coffee-info {
+      background: rgba(255, 215, 190, 0.04);
+      border-radius: 1.5rem;
+      padding: 0.8rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 215, 190, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .coffee-info span {
+      color: #b39583;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .coffee-info .dot {
+      width: 6px;
+      height: 6px;
+      background: #b39583;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    /* ===== دو ستون ===== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== دکمه‌های دسته‌بندی ===== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .cat-btn {
+      background: #ffffff;
+      border: none;
+      padding: 0.9rem 0.6rem;
+      border-radius: 1.8rem;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #3f2c21;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 4px 14px rgba(100, 60, 40, 0.04);
+      border: 1px solid rgba(220, 195, 175, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .cat-btn:hover {
+      background: #fcf6f1;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(120, 70, 40, 0.1);
+    }
+
+    .cat-btn.active {
+      background: #f3ede7;
+      border-color: #dbb09b;
+      box-shadow: 0 4px 12px rgba(180, 120, 80, 0.08);
+    }
+
+    .cat-btn .emoji {
+      font-size: 1.2rem;
+    }
+
+    /* ===== پنل منو ===== */
+    .menu-panel {
+      background: #ffffff;
+      border-radius: 2.2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(220, 195, 175, 0.15);
+      min-height: 300px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #e8d8ce;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .panel-title {
+      font-size: 1.4rem;
+      font-weight: 450;
+      color: #3f2c21;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .panel-count {
+      background: #f3ede9;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #7a5f4f;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+      background: #fcf9f6;
+      transition: 0.15s;
+      border: 1px solid transparent;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+    }
+
+    .item-row:hover {
+      background: #f8f1eb;
+      border-color: #ecdcd0;
+    }
+
+    .item-row.added {
+      background: #f0e8e0;
+      border-color: #dbb09b;
+      border-right: 4px solid #b68a74;
+    }
+
+    .item-name {
+      font-weight: 400;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .item-price {
+      font-weight: 450;
+      color: #7a4f3a;
+      background: #f1e7e0;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.82rem;
+      color: #8a7568;
+      width: 100%;
+      padding-right: 2rem;
+      border-right: 2px solid #e4d6cc;
+      padding-right: 1rem;
+      margin-top: 0.1rem;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: 1.5px solid #d4bfb0;
+      border-radius: 40px;
+      width: 30px;
+      height: 30px;
+      font-size: 1.1rem;
+      color: #5f4537;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 450;
+    }
+
+    .qty-btn:hover {
+      background: #dbb09b;
+      color: white;
+      border-color: #dbb09b;
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .qty-btn.added {
+      background: #b68a74;
+      color: white;
+      border-color: #b68a74;
+    }
+
+    .qty-display {
+      font-size: 1rem;
+      font-weight: 450;
+      min-width: 30px;
+      text-align: center;
+      color: #3f2c21;
+    }
+
+    .badge-range {
+      background: #e7dbd2;
+      padding: 0.05rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #5f4537;
+    }
+
+    /* ===== سبد خرید ===== */
+    .cart-panel {
+      background: #ffffff;
+      border-radius: 2.2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(220, 195, 175, 0.15);
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .cart-title {
+      font-size: 1.3rem;
+      font-weight: 450;
+      color: #3f2c21;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px dashed #e8d8ce;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cart-empty {
+      color: #b39b8c;
+      text-align: center;
+      padding: 2rem 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.3rem;
+      border-bottom: 1px solid #f0e8e0;
+      font-size: 0.9rem;
+      gap: 0.5rem;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cart-item-name {
+      font-weight: 400;
+    }
+
+    .cart-item-qty {
+      color: #7a5f4f;
+      font-size: 0.8rem;
+      background: #f3ede9;
+      padding: 0.05rem 0.6rem;
+      border-radius: 40px;
+    }
+
+    .cart-item-price {
+      color: #7a4f3a;
+      font-weight: 450;
+      white-space: nowrap;
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #b39b8c;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0 0.3rem;
+      transition: 0.15s;
+    }
+
+    .cart-item-remove:hover {
+      color: #c0392b;
+      transform: scale(1.1);
+    }
+
+    .cart-total {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 2px solid #e8d8ce;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 450;
+    }
+
+    .cart-total-amount {
+      color: #7a4f3a;
+      font-size: 1.2rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .cart-clear {
+      background: #f3ede9;
+      border: none;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.85rem;
+      color: #5f4537;
+      cursor: pointer;
+      transition: 0.15s;
+      flex: 1;
+    }
+
+    .cart-clear:hover {
+      background: #e4d6cc;
+    }
+
+    /* ===== فوتر ===== */
+    .footer {
+      text-align: center;
+      color: #a48d7e;
+      font-size: 0.85rem;
+      padding: 2rem 0 0.5rem;
+      border-top: 1px solid #ede5de;
+      margin-top: 2rem;
+    }
+
+    /* ===== انیمیشن ===== */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .item-row {
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .cart-item {
+      animation: pop 0.25s ease;
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 1.5rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero-sub { font-size: 0.8rem; padding: 0.3rem 1rem; }
+      .menu-panel { padding: 1.2rem; }
+      .cart-panel { padding: 1.2rem; }
+      .category-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .coffee-info { padding: 0.5rem 1rem; gap: 0.8rem; }
+      .coffee-info span { font-size: 0.75rem; }
+      .coffee-bean-float { display: none; }
+      .item-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ======== هدر با شینگولی‌های دانه قهوه ======== -->
+  <header class="hero">
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+    <span class="coffee-bean-float">🫘</span>
+
+    <div class="hero-content">
+      <span class="hero-icon">☕</span>
+      <h1>کافه آتریس</h1>
+    </div>
+    <span class="hero-sub">
+      <span class="spin-bean">🫘</span>
+      تازه‌ترین دانه‌های قهوه
+      <span class="spin-bean" style="animation-duration: 8s;">🫘</span>
+    </span>
+  </header>
+
+  <!-- ======== اطلاعات قهوه ======== -->
+  <div class="coffee-info">
+    <span>🌱 دانه‌های ۱۰۰٪ عربیکا</span>
+    <span class="dot"></span>
+    <span>🔥 برشته‌کاری تازه</span>
+    <span class="dot"></span>
+    <span>⚡ سفارش‌های ویژه</span>
+    <span class="dot"></span>
+    <span>🫘 بهترین کیفیت</span>
+  </div>
+
+  <!-- ======== دو ستون اصلی ======== -->
+  <div class="main-grid">
+
+    <!-- ====== سمت چپ: منو ====== -->
+    <div>
+
+      <!-- دکمه‌های دسته‌بندی -->
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <!-- پنل نمایش آیتم‌ها -->
+      <div class="menu-panel" id="menuPanel">
+        <div class="panel-header">
+          <span class="panel-title" id="panelTitle">☕ نوشیدنی‌های گرم</span>
+          <span class="panel-count" id="panelCount">۰ آیتم</span>
+        </div>
+        <div class="item-list" id="itemList">
+          <!-- آیتم‌ها با جاوااسکریپت میان -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ====== سمت راست: سبد خرید ====== -->
+    <div class="cart-panel" id="cartPanel">
+      <div class="cart-title">🛒 سبد خرید</div>
+      <div id="cartList">
+        <div class="cart-empty">🍃 هنوز چیزی انتخاب نکردی...</div>
+      </div>
+      <div class="cart-total">
+        <span>💰 مجموع:</span>
+        <span class="cart-total-amount" id="cartTotal">۰ تومان</span>
+      </div>
+      <div class="cart-actions">
+        <button class="cart-clear" id="clearCartBtn">🗑️ خالی کردن</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======== فوتر ======== -->
+  <div class="footer">
+    ☕ قهوه‌تان همیشه گرم | بهترین طعم‌ها برای بهترین لحظات
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  //  داده‌های منو
+  // ============================================================
+  const menuData = {
+    "نوشیدنی‌های گرم": [
+      { "نام": "اسپرسو (بوستا 70)", "قیمت": "85-100", "توضیحات": "اسپرسو کلاسیک با ترکیب 70 درصد بوستا" },
+      { "نام": "اسپرسو (50-50)", "قیمت": "110-130", "توضیحات": "اسپرسو با ترکیب 50-50" },
+      { "نام": "اسپرسو (100 عربیکا)", "قیمت": "140-160", "توضیحات": "اسپرسو با دانه‌های 100 درصد عربیکا" },
+      { "نام": "آمریکانو", "قیمت": 115, "توضیحات": "اسپرسو با آب گرم" },
+      { "نام": "لاته", "قیمت": 180, "توضیحات": "اسپرسو با شیر گرم" },
+      { "نام": "لاته نارگیل", "قیمت": 195, "توضیحات": "لاته با طعم نارگیل" },
+      { "نام": "موکا", "قیمت": 200, "توضیحات": "اسپرسو با شکلات" },
+      { "نام": "ماچا", "قیمت": 180, "توضیحات": "چای سبز ماچا با شیر" },
+      { "نام": "کاپوچینو", "قیمت": 170, "توضیحات": "اسپرسو با شیر بخار داده شده" },
+      { "نام": "نسکافه", "قیمت": 170, "توضیحات": "نسکافه کلاسیک" },
+      { "نام": "چای کرک پسته", "قیمت": 180, "توضیحات": "چای کرک با طعم پسته" },
+      { "نام": "ماسالا", "قیمت": 160, "توضیحات": "چای ماسالا هندی" },
+      { "نام": "هات چاکلت", "قیمت": 170, "توضیحات": "شکلات داغ کلاسیک" },
+      { "نام": "هات چاکلت طعم‌دار", "قیمت": 190, "توضیحات": "شکلات داغ با طعم‌های متنوع" },
+      { "نام": "شیر کاکائو", "قیمت": 85, "توضیحات": "شیر با پودر کاکائو" },
+      { "نام": "شیر عسل", "قیمت": 100, "توضیحات": "شیر گرم با عسل طبیعی" },
+      { "نام": "چای نبات", "قیمت": 45, "توضیحات": "چای سیاه با نبات" }
+    ],
+    "شیک": [
+      { "نام": "شکلات", "قیمت": 220, "توضیحات": "شیک شکلاتی خامه‌ای" },
+      { "نام": "قهوه", "قیمت": 220, "توضیحات": "شیک قهوه" },
+      { "نام": "توت فرنگی", "قیمت": 195, "توضیحات": "شیک توت فرنگی" },
+      { "نام": "موز", "قیمت": 195, "توضیحات": "شیک موز" },
+      { "نام": "انبه", "قیمت": 195, "توضیحات": "شیک انبه" },
+      { "نام": "طالبی", "قیمت": 195, "توضیحات": "شیک طالبی" },
+      { "نام": "معجون ترش", "قیمت": 195, "توضیحات": "شیک با طعم ترش" },
+      { "نام": "نوتلا", "قیمت": 290, "توضیحات": "شیک نوتلا" }
+    ],
+    "بستنی میوه‌ای": [
+      { "نام": "اسکوپی", "قیمت": 70, "توضیحات": "یک اسکوپ بستنی" },
+      { "نام": "دو اسکوپی", "قیمت": 95, "توضیحات": "دو اسکوپ بستنی" },
+      { "نام": "شکلات", "قیمت": 70, "توضیحات": "بستنی شکلاتی" },
+      { "نام": "نسکافه", "قیمت": 70, "توضیحات": "بستنی نسکافه" },
+      { "نام": "موز", "قیمت": 70, "توضیحات": "بستنی موز" },
+      { "نام": "توت فرنگی", "قیمت": 70, "توضیحات": "بستنی توت فرنگی" },
+      { "نام": "انبه", "قیمت": 70, "توضیحات": "بستنی انبه" },
+      { "نام": "طالبی", "قیمت": 70, "توضیحات": "بستنی طالبی" },
+      { "نام": "معجون ترش", "قیمت": 70, "توضیحات": "بستنی معجون ترش" },
+      { "نام": "نوتلا", "قیمت": 70, "توضیحات": "بستنی نوتلا" }
+    ],
+    "کیک": [
+      { "نام": "چیزکیک شکلاتی", "قیمت": 90, "توضیحات": "چیزکیک با طعم شکلات" },
+      { "نام": "هویج گردو", "قیمت": 90, "توضیحات": "کیک هویج با گردو" }
+    ],
+    "ذرت مکزیکی": [
+      { "نام": "متوسط", "قیمت": 230, "توضیحات": "ذرت مکزیکی سایز متوسط" },
+      { "نام": "بزرگ", "قیمت": 275, "توضیحات": "ذرت مکزیکی سایز بزرگ" }
+    ],
+    "معجون (۴۵۰ سی‌سی)": [
+      { "نام": "معجون پسته", "قیمت": 395, "توضیحات": "معجون با طعم پسته" },
+      { "نام": "معجون انبه", "قیمت": 395, "توضیحات": "معجون با طعم انبه" },
+      { "نام": "معجون موز", "قیمت": 345, "توضیحات": "معجون با طعم موز" },
+      { "نام": "معجون نارگیل", "قیمت": 345, "توضیحات": "معجون با طعم نارگیل" }
+    ],
+    "شربت": [
+      { "نام": "شربت موهیتو", "قیمت": 85, "توضیحات": "شربت موهیتو با نعنا و لیمو" },
+      { "نام": "شربت بلوبری", "قیمت": 85, "توضیحات": "شربت بلوبری" },
+      { "نام": "شربت زعفرانی", "قیمت": 95, "توضیحات": "شربت زعفرانی سنتی" },
+      { "نام": "شربت آلبالویی", "قیمت": 85, "توضیحات": "شربت آلبالو" }
+    ],
+    "میکس کافی": [
+      { "نام": "پرتقال قهوه", "قیمت": 260, "توضیحات": "میکس پرتقال و قهوه" },
+      { "نام": "انبه قهوه", "قیمت": 240, "توضیحات": "میکس انبه و قهوه" },
+      { "نام": "آناناس قهوه", "قیمت": 230, "توضیحات": "میکس آناناس و قهوه" },
+      { "نام": "شیرموز قهوه", "قیمت": 200, "توضیحات": "میکس شیرموز و قهوه" },
+      { "نام": "شیرخرما قهوه", "قیمت": 200, "توضیحات": "میکس شیرخرما و قهوه" }
+    ],
+    "نوشیدنی‌های سرد (بر پایه قهوه)": [
+      { "نام": "آیس کافی", "قیمت": 115, "توضیحات": "قهوه سرد ساده" },
+      { "نام": "آیس آمریکانو", "قیمت": 125, "توضیحات": "اسپرسو سرد با آب" },
+      { "نام": "آیس لاته", "قیمت": 195, "توضیحات": "لاته سرد" },
+      { "نام": "آیس لاته ماچا", "قیمت": 195, "توضیحات": "لاته سرد با ماچا" },
+      { "نام": "آیس لاته نارگیل", "قیمت": 210, "توضیحات": "لاته سرد با نارگیل" },
+      { "نام": "آیس موکا", "قیمت": 215, "توضیحات": "موکا سرد" },
+      { "نام": "آفوگاتو", "قیمت": 190, "توضیحات": "بستنی با اسپرسو داغ" },
+      { "نام": "کافی گلاسه", "قیمت": 290, "توضیحات": "قهوه با بستنی و خامه" }
+    ],
+    "آبمیوه‌های طبیعی (۴۵۰ سی‌سی)": [
+      { "نام": "آب هویج", "قیمت": 120, "توضیحات": "آب هویج تازه" },
+      { "نام": "آب هویج بستنی", "قیمت": 170, "توضیحات": "آب هویج با بستنی" },
+      { "نام": "آب طالبی", "قیمت": 110, "توضیحات": "آب طالبی تازه" },
+      { "نام": "آب طالبی بستنی", "قیمت": 160, "توضیحات": "آب طالبی با بستنی" },
+      { "نام": "آب هندوانه", "قیمت": 90, "توضیحات": "آب هندوانه تازه" },
+      { "نام": "آب سیب", "قیمت": 160, "توضیحات": "آب سیب طبیعی" },
+      { "نام": "آب پرتقال", "قیمت": 180, "توضیحات": "آب پرتقال تازه" },
+      { "نام": "آب کرفس", "قیمت": 100, "توضیحات": "آب کرفس" },
+      { "نام": "آب انبه", "قیمت": 260, "توضیحات": "آب انبه تازه" },
+      { "نام": "آب آناناس", "قیمت": 350, "توضیحات": "آب آناناس تازه" },
+      { "نام": "آب آلبالو", "قیمت": 160, "توضیحات": "آب آلبالو" },
+      { "نام": "آب زرشک", "قیمت": 160, "توضیحات": "آب زرشک" },
+      { "نام": "آب هفت‌میوه", "قیمت": 170, "توضیحات": "آب ترکیبی هفت میوه" },
+      { "نام": "آب لیمو", "قیمت": 100, "توضیحات": "آب لیموی تازه" }
+    ],
+    "میکس شیر (۴۵۰ سی‌سی)": [
+      { "نام": "شیرموز ساده", "قیمت": 140, "توضیحات": "شیر موز ساده" },
+      { "نام": "شیرموز بستنی", "قیمت": 190, "توضیحات": "شیر موز با بستنی" },
+      { "نام": "شیرموز مخصوص", "قیمت": 295, "توضیحات": "شیر موز مخصوص" },
+      { "نام": "شیرانبه ساده", "قیمت": 230, "توضیحات": "شیر انبه ساده" },
+      { "نام": "شیرانبه مخصوص", "قیمت": 375, "توضیحات": "شیر انبه مخصوص" },
+      { "نام": "شیرپسته ساده", "قیمت": 230, "توضیحات": "شیر پسته ساده" },
+      { "نام": "شیرپسته مخصوص", "قیمت": 375, "توضیحات": "شیر پسته مخصوص" },
+      { "نام": "شیرفندق ساده", "قیمت": 260, "توضیحات": "شیر فندق ساده" },
+      { "نام": "شیرفندق مخصوص", "قیمت": 295, "توضیحات": "شیر فندق مخصوص" },
+      { "نام": "شیرخرما ساده", "قیمت": 140, "توضیحات": "شیر خرما ساده" },
+      { "نام": "شیرخرما مخصوص", "قیمت": 295, "توضیحات": "شیر خرما مخصوص" },
+      { "نام": "شیرطالبی", "قیمت": 190, "توضیحات": "شیر طالبی" },
+      { "نام": "شیرهندوانه", "قیمت": 230, "توضیحات": "شیر هندوانه" }
+    ]
+  };
+
+  // ============================================================
+  //  اموجی‌های دسته‌بندی
+  // ============================================================
+  const categoryEmoji = {
+    "نوشیدنی‌های گرم": "☕",
+    "شیک": "🥤",
+    "بستنی میوه‌ای": "🍦",
+    "کیک": "🍰",
+    "ذرت مکزیکی": "🌽",
+    "معجون (۴۵۰ سی‌سی)": "🍹",
+    "شربت": "🍷",
+    "میکس کافی": "☕",
+    "نوشیدنی‌های سرد (بر پایه قهوه)": "🧊",
+    "آبمیوه‌های طبیعی (۴۵۰ سی‌سی)": "🍎",
+    "میکس شیر (۴۵۰ سی‌سی)": "🥛"
+  };
+
+  // ============================================================
+  //  سبد خرید (با تعداد)
+  // ============================================================
+  let cart = {}; // کلید: category|name, مقدار: { name, price, category, quantity }
+
+  // ============================================================
+  //  DOM
+  // ============================================================
+  const grid = document.getElementById('categoryGrid');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelCount = document.getElementById('panelCount');
+  const itemList = document.getElementById('itemList');
+  const cartList = document.getElementById('cartList');
+  const cartTotal = document.getElementById('cartTotal');
+  const clearCartBtn = document.getElementById('clearCartBtn');
+
+  let currentCategory = "نوشیدنی‌های گرم";
+
+  // ============================================================
+  //  توابع کمکی
+  // ============================================================
+  function formatPrice(price) {
+    if (typeof price === 'string') {
+      const parts = price.split('-');
+      if (parts.length === 2) {
+        const p1 = parseInt(parts[0]) * 1000;
+        const p2 = parseInt(parts[1]) * 1000;
+        return `${p1.toLocaleString()} - ${p2.toLocaleString()} تومان`;
+      }
+      const num = parseInt(price) * 1000;
+      return `${num.toLocaleString()} تومان`;
+    }
+    const num = price * 1000;
+    return `${num.toLocaleString()} تومان`;
+  }
+
+  function getNumericPrice(price) {
+    if (typeof price === 'number') return price * 1000;
+    if (typeof price === 'string') {
+      const parts = price.split('-');
+      if (parts.length === 2) {
+        return ((parseInt(parts[0]) + parseInt(parts[1])) / 2) * 1000;
+      }
+      return (parseInt(price) || 0) * 1000;
+    }
+    return 0;
+  }
+
+  function getItemKey(name, category) {
+    return `${category}|${name}`;
+  }
+
+  function getCartItem(name, category) {
+    const key = getItemKey(name, category);
+    return cart[key] || null;
+  }
+
+  function getTotalItems() {
+    let count = 0;
+    for (const key in cart) {
+      count += cart[key].quantity;
+    }
+    return count;
+  }
+
+  function getTotalPrice() {
+    let total = 0;
+    for (const key in cart) {
+      total += cart[key].price * cart[key].quantity;
+    }
+    return total;
+  }
+
+  // ============================================================
+  //  رندر منو
+  // ============================================================
+  function renderCategory(categoryName) {
+    const items = menuData[categoryName];
+    if (!items) return;
+
+    currentCategory = categoryName;
+    const emoji = categoryEmoji[categoryName] || '📌';
+    panelTitle.textContent = `${emoji} ${categoryName}`;
+    panelCount.textContent = `${items.length} آیتم`;
+
+    if (items.length === 0) {
+      itemList.innerHTML = `<div class="empty-msg">⏳ هنوز آیتمی اضافه نشده...</div>`;
+      return;
+    }
+
+    let html = '';
+    items.forEach((item, index) => {
+      const priceDisplay = formatPrice(item['قیمت']);
+      const isRange = typeof item['قیمت'] === 'string' && item['قیمت'].includes('-');
+      const cartItem = getCartItem(item['نام'], categoryName);
+      const quantity = cartItem ? cartItem.quantity : 0;
+      const added = quantity > 0;
+      
+      html += `
+        <div class="item-row ${added ? 'added' : ''}" data-item-name="${item['نام']}">
+          <span class="item-name">
+            <span style="opacity:0.4;font-size:0.8rem;">${index + 1}.</span>
+            ${item['نام']}
+            ${isRange ? '<span class="badge-range">~</span>' : ''}
+          </span>
+          <span class="item-price">💰 ${priceDisplay}</span>
+          <span class="item-desc">📝 ${item['توضیحات']}</span>
+          <div class="item-actions">
+            <button class="qty-btn ${added ? 'added' : ''}" data-action="minus" data-name="${item['نام']}" data-price="${item['قیمت']}" data-category="${categoryName}" ${quantity === 0 ? 'disabled' : ''}>−</button>
+            <span class="qty-display" id="qty-${getItemKey(item['نام'], categoryName)}">${quantity}</span>
+            <button class="qty-btn ${added ? 'added' : ''}" data-action="plus" data-name="${item['نام']}" data-price="${item['قیمت']}" data-category="${categoryName}">+</button>
+          </div>
+        </div>
+      `;
+    });
+    itemList.innerHTML = html;
+
+    // رویدادهای دکمه‌های + و -
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const action = this.dataset.action;
+        const name = this.dataset.name;
+        const price = this.dataset.price;
+        const category = this.dataset.category;
+        const numericPrice = getNumericPrice(price);
+        
+        if (numericPrice === 0 && action === 'plus') {
+          alert('⚠️ قیمت این آیتم به صورت بازه است، نمی‌توان آن را به سبد اضافه کرد.');
+          return;
+        }
+
+        updateCartItem(name, numericPrice, category, action);
+      });
+    });
+  }
+
+  // ============================================================
+  //  دکمه‌های دسته‌بندی
+  // ============================================================
+  function buildCategoryButtons() {
+    const categories = Object.keys(menuData);
+    grid.innerHTML = '';
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn';
+      if (cat === currentCategory) btn.classList.add('active');
+      const emoji = categoryEmoji[cat] || '📌';
+      btn.innerHTML = `<span class="emoji">${emoji}</span> ${cat.replace(/\(.*\)/, '').trim()}`;
+      btn.dataset.category = cat;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCategory(cat);
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  // ============================================================
+  //  سبد خرید - مدیریت
+  // ============================================================
+  function updateCartItem(name, price, category, action) {
+    const key = getItemKey(name, category);
+
+    if (action === 'plus') {
+      if (cart[key]) {
+        cart[key].quantity++;
+      } else {
+        cart[key] = { name, price, category, quantity: 1 };
+      }
+    } else if (action === 'minus') {
+      if (cart[key]) {
+        cart[key].quantity--;
+        if (cart[key].quantity === 0) {
+          delete cart[key];
+        }
+      }
+    }
+
+    renderCategory(currentCategory);
+    renderCart();
+  }
+
+  function renderCart() {
+    const keys = Object.keys(cart);
+    if (keys.length === 0) {
+      cartList.innerHTML = `<div class="cart-empty">🍃 هنوز چیزی انتخاب نکردی...</div>`;
+      cartTotal.textContent = '۰ تومان';
+      return;
+    }
+
+    let html = '';
+    let total = 0;
+    keys.forEach((key, index) => {
+      const item = cart[key];
+      total += item.price * item.quantity;
+      html += `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-qty">×${item.quantity}</span>
+          </div>
+          <span class="cart-item-price">${(item.price * item.quantity).toLocaleString()} تومان</span>
+          <button class="cart-item-remove" data-key="${key}">✕</button>
+        </div>
+      `;
+    });
+
+    cartList.innerHTML = html;
+    cartTotal.textContent = total.toLocaleString() + ' تومان';
+
+    // حذف آیتم از سبد
+    document.querySelectorAll('.cart-item-remove').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const key = this.dataset.key;
+        if (cart[key]) {
+          delete cart[key];
+          renderCategory(currentCategory);
+          renderCart();
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  //  خالی کردن سبد
+  // ============================================================
+  clearCartBtn.addEventListener('click', function() {
+    if (Object.keys(cart).length === 0) return;
+    if (confirm('🍃 مطمئنی می‌خوای سبد رو خالی کنی؟')) {
+      cart = {};
+      renderCategory(currentCategory);
+      renderCart();
+    }
+  });
+
+  // ============================================================
+  //  مقداردهی اولیه
+  // ============================================================
+  buildCategoryButtons();
+  renderCategory(currentCategory);
+  renderCart();
+</script>
+
+</body>
+</html>
